@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #F4F7F6; /* vm-light */
+  color: #1A1A1A; /* vm-dark */
+}

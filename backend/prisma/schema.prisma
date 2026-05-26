@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Modelo de Datos: Solicitud de Contacto / Consultoría
+model ContactLead {
+  id        String   @id @default(uuid())
+  nombre    String
+  empresa   String?  // Opcional
+  email     String
+  telefono  String?  // Opcional
+  mensaje   String
+  estado    String   @default("Pendiente") // Puede ser: Pendiente, En Progreso, Cerrado
+  createdAt DateTime @default(now())
+}
+
+//Modelo de usuarios para admin
+model AdminUser {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String   // Aquí guardaremos el hash encriptado, NUNCA la contraseña en texto plano
+  nombre    String
+  createdAt DateTime @default(now())
+}
